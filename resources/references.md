@@ -27,6 +27,18 @@ The core posts each module builds on — you can find them by searching for thei
 - **Demystifying evals for AI agents** — agent evals, grader types (Module 14)
 - **Claude Code sandboxing** / prompt injection posts — isolation and defense in depth (Module 15)
 
+## Community articles behind Modules 16-17 (December 2026 update)
+Collected in the author's article archive and cross-checked against the official docs; where they disagreed, the docs won (e.g. `/loop` expiry is now 30 days; local `/code-review` now reads `REVIEW.md`).
+- Addy Osmani — *How the Claude Code team thinks about verification*; *How the Claude Code team does code review*; *A practical guide to shipping with Claude Code* (Claude Ship); *Agentic Autonomy Levels*; *Your coding agents made you a manager*; *You're probably overprompting Claude*; *Critical thinking when agents do the work*; *Do you need a software factory?* (Modules 01, 07, 16, 17)
+- rari — *Harness, Loop and Graph: The Enhanced Edition of Agent Engineering* (loop ladder, stop conditions, pathologies, harness decay) (Modules 12, 17)
+- Livsun — *Prompt → Context → Harness → Loop → Graph: The 5 Levels of AI Engineering*; beamnxw — *The Four-Layer Agent Stack* and *A Reusable Harness Engineering Setup* (Module 17, 12)
+- Hanako — *Loops and Graphs*; Shoopy — *Graph Engineering*; Codez — *Graph Engineering with Claude: 14-step roadmap*; Arcos — *Graph Engineering: 20 agents overnight* (Module 17)
+- Trackmind — *The Harness Guide for Agents That Actually Ship* (task contract, map-not-manual, failure classification) (Modules 12, 17)
+- Skunzu — *Model Routing: make Claude Code prove its work* (digger/builder/judge, advisor) (Module 09)
+- mojesko — *Claude Second Brain 2.0* (four memory layers) (Module 07)
+
+Official pages for these features: `/goal` https://code.claude.com/docs/en/goal · scheduling https://code.claude.com/docs/en/scheduled-tasks · dynamic workflows https://code.claude.com/docs/en/workflows · advisor https://code.claude.com/docs/en/advisor · memory https://code.claude.com/docs/en/memory · `/code-review` https://code.claude.com/docs/en/code-review-local · Claude Ship https://code.claude.com/docs/en/claude-ship
+
 ## Suggested learning method
 1. While reading each post, note: "which module and which example in this repo does this map to?"
 2. **Test** a claim from the post (e.g. "tool descriptions improve quality") with your own small eval.

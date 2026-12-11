@@ -57,10 +57,26 @@ Claude Code automatically loads CLAUDE.md files at the start of a session: `~/.c
 - Security rules that must be "always/never" → these should be a **hook** or a **permission rule** (CLAUDE.md is an instruction, not a guarantee).
 - Outdated information (CLAUDE.md needs maintenance just like code).
 
-> 💡 **Keep it short.** CLAUDE.md enters the context every session; every line has a cost. If deleting a line doesn't make Claude start making mistakes, that line was unnecessary.
+> 💡 **Keep it short.** CLAUDE.md enters the context every session; every line has a cost. If deleting a line doesn't make Claude start making mistakes, that line was unnecessary. The docs' target is **under 200 lines per CLAUDE.md**: longer files consume more context *and reduce adherence*.
+
+**The four memory layers — put each piece of knowledge in the layer that loads only when it's needed:**
+
+| Layer | Who writes it | When it loads | For |
+|---|---|---|---|
+| `CLAUDE.md` (+ personal `CLAUDE.local.md`, gitignored) | You | Every session (subfolder files when Claude works there) | The map: commands, where things live, decisions, how to verify |
+| `.claude/rules/*.md` with a `paths:` frontmatter | You | Only when Claude touches matching files | Rules for one folder or file type (e.g. `paths: ["src/api/**"]`) |
+| Skills (`.claude/skills/*/SKILL.md`) | You | When invoked or relevant | Multi-step procedures (Module 08) |
+| Auto memory (`~/.claude/projects/<project>/memory/`) | Claude | First 200 lines / 25 KB of `MEMORY.md` every session | Your corrections and preferences, learned automatically. Browse/toggle with `/memory` |
+
+Facts that trip people up:
+- CLAUDE.md is delivered **as a user message after the system prompt**, not inside it. Claude treats it as context, not enforced configuration — anything that must *never* happen belongs in a hook or deny rule.
+- `@path` **imports organize, they don't save tokens**: imported files load at session start too. Wrap a path in backticks to mention it without importing it.
+- Block-level `<!-- HTML comments -->` are stripped before injection: free notes for human maintainers.
+- What belongs in CLAUDE.md, per the teams that use it most: **the exact verification commands**, misleading areas of the code, decisions that don't exist in the repo, and **anything you've corrected twice**.
 
 ### 1.3 Permissions and modes
 
+- **Auto mode is now the default starting mode** for interactive terminal sessions in recent versions: a classifier reviews Claude's actions instead of per-action prompts. It's not a guarantee of safe behavior (neither is blindly approving prompts) — ask Claude to show you the command and output, or a screenshot, when it reports back.
 - **Permission modes:** `default` (asks for risky operations), `acceptEdits` (auto-approves file edits), `plan` (only reads and plans), `auto` (automatic approval supervised by a classifier), `bypassPermissions` (approves everything — **only in an isolated sandbox**). Switch between modes with `Shift+Tab`.
 - **Permission rules** (`settings.json`): `allow`, `ask`, `deny` lists; e.g. `"Bash(npm run test:*)"` allowed, `"Read(./.env)"` forbidden.
 - **Settings hierarchy:** enterprise (managed) > command line > `.claude/settings.local.json` (personal, not committed) > `.claude/settings.json` (team) > `~/.claude/settings.json` (user).
@@ -79,6 +95,11 @@ Claude Code automatically loads CLAUDE.md files at the start of a session: `~/.c
 | `Esc` / `Esc Esc` | Stop / go back in history |
 | `@file` | Add a file to the context |
 | `!command` | Run a shell command directly |
+| `/rewind` | Roll code and conversation back to a checkpoint (shell side effects and most subagent edits aren't restored — git is your durable history) |
+| `/memory` | See loaded memory files; browse/toggle auto memory |
+| `/code-review` | Review your branch in a fresh-context subagent (Module 16) |
+| `/goal`, `/loop` | Keep working toward a condition / re-run on an interval (Module 17) |
+| `/advisor opus` | Let a stronger model advise at key decision points (Module 09) |
 
 ### 1.5 Headless mode: using Claude Code from a script
 
@@ -104,6 +125,9 @@ Ideal for CI/CD, pre-commit and batch jobs. Careful: in headless mode there's no
 - **Be specific:** instead of "add tests", say "write a test for `foo.py` covering the edge case where the user is logged out; don't use mocks".
 - **Give visuals:** Paste screenshots, design mockups.
 - **Course-correct early:** If it's heading the wrong way, stop it immediately with `Esc`.
+- **Two failed corrections → start fresh.** If you've corrected the same thing twice, the problem is upstream (prompt, context, scope). `/clear` and write a better prompt with what you learned; a third correction in a polluted context rarely works.
+- **Make corrections compound.** Corrected something twice? Put it in CLAUDE.md or a skill so you never correct it again.
+- **Review the plan like a design review.** For bigger tasks, have a second session critique the plan as a staff engineer would — the cheapest place to catch a wrong turn.
 - **`/clear` when the task changes.** Leftovers from the old task spoil the new one.
 - **Use a checklist:** For big jobs, have Claude create a Markdown checklist and progress by updating it.
 

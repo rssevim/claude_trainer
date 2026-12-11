@@ -61,6 +61,22 @@ You are a senior code reviewer. ...
 
 Ways to invoke: automatic delegation (based on the description), natural language ("use the code-reviewer subagent"), mentioning it with `@"code-reviewer (agent)"`, or starting the whole session as a subagent (`claude --agent code-reviewer`). Create/manage them interactively with the `/agents` command.
 
+### 1.3 Model routing: digger, builder, judge
+
+Don't make one model do every job. A common, cost-effective split:
+
+| Role | Model | Tools | Job |
+|---|---|---|---|
+| **Digger** (search, grep, run tests) | `haiku` | Read, Grep, Glob (+ Bash for tests) | Find files/call sites, run the suite, report only failures |
+| **Builder** (main session) | `sonnet` or `opus` | Everything the task needs | Plan and write the code |
+| **Judge** (reviewer) | the strongest you have | **Read-only** | Wakes at 3 moments: before the plan locks, when the same error hits twice, before "done" |
+
+Encode the routing in CLAUDE.md ("repo search and test runs go to haiku subagents; call the reviewer before a plan locks, after the same error twice, and before done; no proof, no done").
+
+**The advisor alternative:** `claude --model sonnet --advisor opus` (or `/advisor opus`) lets the main model consult a stronger model server-side at decision points; the advisor sees the whole conversation. Anthropic reports that pairings like Sonnet + Opus advisor can score higher *and* cost less per task than running the stronger model throughout. Use subagents when you want a fixed role with restricted tools; the advisor when you want judgment on demand.
+
+> ⚠️ **Subagents don't make Claude smarter by default.** Claude delegates on its own, so you rarely need to ask. Ask explicitly only for substantial, standalone work (long audits, migrations). For small jobs subagents multiply cost and latency; for agents you build, **a single agent with skills often beats a subagent design** on quality, cost and latency.
+
 ---
 
 ## 📍 2. When a subagent?

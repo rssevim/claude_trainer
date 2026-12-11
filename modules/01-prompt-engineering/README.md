@@ -64,6 +64,20 @@ For each clause: <clause><no/><summary/><risk>low|medium|high</risk></clause>
 - **Be explicit: do you want a suggestion or an action?** "Can you improve this function?" is ambiguous; "Edit this function and apply the change" is clear.
 - **No prefill.** The "start the assistant message with `{`" trick from older guides returns a 400 error on Opus 4.6+ models. Use **structured outputs** instead (Module 02).
 
+### 1.6 You're probably overprompting
+
+Newer models need **less** prompting than most of us still write. For an agentic task with Opus 5.5, the strongest prompt is often just:
+
+1. **A clear goal** — what you want, and why it matters.
+2. **How to verify it** — a command with pass/fail or a number to beat, whose output Claude can read ("`npm test` exits 0", "p95 < 120 ms in `bench.py`").
+3. **What the repo can't tell it** — a meeting decision, a constraint, what "done" means *this time*. Don't spend words on things Claude will discover by reading the code.
+
+Then let it work (in Claude Code, start at `/effort medium` and adjust). If you don't yet know what you want, **ask Claude to interview you until it could write a spec**, save the spec to a file, and start a fresh session that builds from it.
+
+> Data point (as reported by the Claude Code team): for Opus 5 / Fable 5-class models, **over 80% of the Claude Code system prompt was removed with no measurable drop in coding evals**. Run the same experiment on your own instructions when a new model ships: remove some, add back only what the model misses. `/doctor prompt-audit` flags instructions written for older models.
+
+The context, loop and harness around the prompt usually matter more than its wording — see Module 17, section 1.1, for how to tell which layer is actually failing.
+
 ---
 
 ## 📍 2. Where is it used?

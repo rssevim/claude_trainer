@@ -72,6 +72,27 @@ As models improve, harness code added to cover the weaknesses of older models st
 
 > 🔧 The `harness-audit` subcommand of the Claude API skill is designed to audit this kind of cruft systematically. Rule: **Re-validate your harness with evals on every model upgrade** and tear down scaffolding that's no longer needed.
 
+### 1.6 Harness decay check and rules that become infrastructure
+
+> "Every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing." — Prithvi Rajasekaran (Anthropic). The harness doesn't shrink as models improve; it **moves**.
+
+```
+DECAY CHECK (on every model upgrade)
+for each component:
+    what weakness was this added for?
+    remove it on a branch, run the evals (Module 14)
+    same or better -> delete it
+    worse          -> keep it, write down why
+```
+
+The opposite direction matters as much: when the agent makes the same mistake twice, don't just fix the output — fix the **class** of failure by pushing the lesson one step down this ladder:
+
+`explain it in chat → write it in CLAUDE.md/a skill → automate the check (lint rule, test) → enforce it (hook, deny rule, branch protection)`
+
+A good test for your CLAUDE.md/AGENTS.md: every line should trace back to something that actually went wrong. Keep the root file a **map, not a manual** (~40 lines pointing to deeper docs), and keep decisions in a state file outside the conversation (`STATE.md` — template in Module 17).
+
+> 📊 Public evidence that the harness matters as much as the model: LangChain moved its coding agent from 52.8% to 66.5% on Terminal-Bench 2.0 by changing only prompts, tools and middleware; an "agentic harness engineering" paper had an agent iteratively edit another agent's harness and beat the human-designed one — with the gains coming from tools, middleware and memory, **not** the system prompt.
+
 ---
 
 ## 📍 2. When do you write your own harness?
@@ -162,4 +183,4 @@ Add the session-start ritual to the system prompt: "1) read PROGRESS.md and feat
 - Long jobs: initializer + progress file + structured feature list + verification at the start of each session.
 - As models change, tear down scaffolding while measuring.
 
-➡️ Next: [Module 13 — Multi-Agent Systems](../13-multi-agent/)
+➡️ Next: [Module 13 — Multi-Agent Systems](../13-multi-agent/) · Later: [Module 16 — Verification](../16-verification/) and [Module 17 — Loop & Graph Engineering](../17-loop-and-graph-engineering/) build directly on this module.

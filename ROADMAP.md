@@ -67,6 +67,21 @@ This page shows what to study, in which order, and how to answer the question "h
 - [ ] I can recognize the "lethal trifecta" (private data + untrusted content + external communication) and break it through architecture.
 - [ ] I pass the capstone project with at least 80/100 on the rubric.
 
+### 🟣 Level 5 — Autonomous systems (Modules 16-17) · ~2 weeks
+
+**Goal:** Stop being the one who prompts and checks every step: make "done" provable, then let loops and graphs run the work while you review evidence.
+
+- [ ] 16 — Verification engineering
+- [ ] 17 — Loop & graph engineering
+
+**Level exam:**
+- [ ] I can give a project a `check.sh` gate, a `verify` skill and a read-only verifier subagent, and explain why the builder can't edit the tests.
+- [ ] I can write a property test and a differential test, and say when each beats an example test.
+- [ ] I can write a `/goal` condition the evaluator can actually judge, with a turn cap.
+- [ ] My loops have success, budget and stall exits; I can name at least 4 loop pathologies.
+- [ ] I can redraw a linear pipeline as a graph, cut its fake edges, and say which nodes should be code.
+- [ ] For a given task I can pick an autonomy level and write the task contract that justifies it.
+
 ---
 
 ## 📅 Suggested 8-week schedule (~8-10 hours per week)
@@ -81,6 +96,8 @@ This page shows what to study, in which order, and how to answer the question "h
 | 6 | 12, 13 | Your mini harness with a permission system and a budget added |
 | 7 | 14, 15 | A 20-case eval set + a security checklist |
 | 8 | Capstone | Repo Assistant + eval report + presentation notes |
+
+**Weeks 9-10 (Level 5):** Module 16 → a verification layer for your capstone repo (`check.sh` + `verify` skill + verifier). Module 17 → run one real task as a `/goal` loop, then build one diamond graph. Deliverable: a `STATE.md` from an unattended run + a short note on which autonomy level you'd trust it with.
 
 **Want to go faster?** If you already know Level 1, take the quiz in 00 directly; if you score 80%+, start from 03.
 
@@ -117,6 +134,11 @@ Choosing an extension inside Claude Code:
 | A deterministic "always / never" rule | **Hook** |
 | Access to an external system (DB, API, SaaS) | **MCP server** |
 | Packaging all of these and sharing them with the team | **Plugin** |
+| Rules that apply only to some folders/file types | **`.claude/rules/*.md`** with `paths:` (Module 07) |
+| A way to prove a change works before "done" | **`verify` skill + `check.sh` + Stop hook** (Module 16) |
+| Keep working until a measurable condition holds | **`/goal`** (Module 17) |
+| Re-run a prompt on an interval / while you're away | **`/loop`**, cloud scheduled tasks (Module 17) |
+| Dozens of agents in a repeatable, scripted orchestration | **Dynamic workflow** (Module 17) |
 
 ---
 

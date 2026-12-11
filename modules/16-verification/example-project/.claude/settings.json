@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./tests/**)",
+      "Write(./tests/**)",
+      "Edit(./REVIEW.md)",
+      "Edit(./check.sh)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "./check.sh >&2 || exit 2" }
+        ]
+      }
+    ]
+  }
+}
