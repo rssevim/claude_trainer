@@ -56,7 +56,9 @@ The worker doesn't see the lead's conversation. Bad delegation → duplicated, i
 | Evaluator loop | A generator agent + an independent reviewer agent | A single output with a quality bar |
 | Shared state / blackboard | Agents coordinate through a shared file/DB | Long-running, multi-session work |
 
-In Claude Code: **subagents** (Module 09), parallel subagent calls, and agent teams; in Managed Agents: multi-agent / dynamic workflows.
+In Claude Code: **subagents** (Module 09), parallel subagent calls, **agent teams** (a lead supervising peer sessions through a shared task list) and **dynamic workflows** (a script Claude writes that orchestrates dozens to hundreds of subagents — the plan lives in code, not in a context window); in Managed Agents: multi-agent / dynamic workflows.
+
+> 🔭 Module 17 generalizes this module into **graph engineering**: nodes, edges and state; cutting fake dependencies; code nodes for merging; correction and learning edges; and gates that open on blast radius, not confidence.
 
 ---
 

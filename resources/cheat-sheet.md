@@ -68,6 +68,11 @@ while turn < MAX:
 | `/agents` `/hooks` `/mcp` `/permissions` | management screens |
 | `Shift+Tab` | permission mode (including plan mode) |
 | `claude -p "..." --output-format json` | headless / CI |
+| `/goal <condition> or stop after N turns` | keep working until the condition holds (evaluator reads the transcript only) |
+| `/loop [5m] <prompt>` | re-run a prompt on an interval while the session is open (expires after 30 days) |
+| `/code-review [low…max] [target] [--fix]` | fresh-context review of your branch / a PR |
+| `/rewind` · `/memory` · `/advisor opus` | checkpoint rollback · memory files · stronger advisor model |
+| `claude --model sonnet --advisor opus` | cheap builder + strong advisor at decision points |
 
 ## Hook exit codes
 
@@ -87,3 +92,16 @@ while turn < MAX:
 | Always/never, deterministic | Hook / permission rule |
 | Access to an external system | MCP |
 | A shareable package | Plugin |
+
+## Loop exits (Module 17)
+
+| Exit | Meaning |
+|---|---|
+| SUCCESS | the evidence says done (tests green, score ≥ threshold) |
+| BUDGET | turns / tokens / dollars / time ran out |
+| STALL | distance to goal didn't shrink for 2 rounds, or the same failure twice |
+| ~~the model says it's done~~ | not an exit |
+
+## Verification (Module 16)
+
+Hard gate (tests/types/E2E) → soft gate (read-only verifier that tries to REJECT) → human gate (irreversible steps). Builder ≠ verifier. The change can't edit its own checks. Three failed rounds → re-plan.

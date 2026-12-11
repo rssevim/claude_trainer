@@ -72,6 +72,7 @@ For `skeleton/target_project/`:
 - Long-running mode: a multi-session refactor with `features.json` + `PROGRESS.md`.
 - Add a second agent for review (evaluator-optimizer) and measure its effect on the eval.
 - PR review with `claude -p` in GitHub Actions.
+- **Level 5 stretch (Modules 16-17):** give the Repo Assistant a `check.sh` gate + a read-only verifier, then run its bug-fix flow as a loop with success/budget/stall exits and a `STATE.md` handoff. Report how many bug reports it closes unattended and how many it correctly escalates.
 
 ---
 

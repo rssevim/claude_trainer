@@ -59,3 +59,27 @@ Over-applies instructions / oddly rigid? ──▶ Tone down the ALL-CAPS emphas
 Expensive/slow? ──▶ Cache hit rate, effort, model, tool output size
 Everything looks fine but you're not sure? ──▶ WRITE AN EVAL (Module 14)
 ```
+
+## 5. Which layer is broken? (Module 17)
+
+```
+Did the check (tests/verify) even run? ──no──▶ HARNESS/LOOP: add a gate first. No prompt edit helps.
+   │ yes
+Misread the ask? ─────────────────────────▶ PROMPT: rewrite, add one example
+Fluent but wrong / doesn't know the code? ▶ CONTEXT: the right file/rule, less noise
+Says done without proof / forgets? ───────▶ HARNESS: evidence gate, state file, permissions outside the model
+Never finishes / repeats itself? ─────────▶ LOOP: verifiable goal + stall exit + memory
+Agents collide / duplicate work? ─────────▶ GRAPH: design the split, ownership and joins
+```
+
+## 6. Loop, graph, or neither? (Module 17)
+
+```
+Can a single well-harnessed session finish it without you? ──no──▶ Fix the harness/verification first (Modules 12, 16)
+   │ yes
+Does it repeat or need to run while you're away? ──no──▶ Just run it (maybe with /goal)
+   │ yes
+Do all four hold: repeats · different inputs need different handling · builder ≠ approver · independent subtasks?
+   ├── no ──▶ LOOP (/loop, cloud scheduled task) with success/budget/stall exits
+   └── yes ─▶ GRAPH (subagents or a dynamic workflow); human on the one irreversible step
+```

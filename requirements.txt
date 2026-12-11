@@ -14,3 +14,6 @@ claude-agent-sdk>=0.2.82,<0.3
 
 # Capstone project: the target project's tests and the eval runner use pytest
 pytest>=8
+
+# Module 16: property-based tests
+hypothesis>=6.100
