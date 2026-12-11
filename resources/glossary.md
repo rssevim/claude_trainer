@@ -1,0 +1,45 @@
+# 📖 Glossary
+
+| Term | Description | Module |
+|---|---|---|
+| **ACI (Agent-Computer Interface)** | The interface through which the agent interacts with tools: tool names, descriptions, input/output formats. Good ACI = good agent. | 03, 12 |
+| **Adaptive thinking** | The model deciding for itself how much to think depending on the question (`thinking: {type: "adaptive"}`). | 02 |
+| **Agent** | An LLM system that charts its own path to a goal by using tools in a loop, guided by feedback from the environment. | 00, 04 |
+| **Agent loop** | The call model → did it ask for a tool → run it → append the result → repeat cycle. | 04 |
+| **Agent SDK (Claude Agent SDK)** | The package that exposes Claude Code's harness (tools, permissions, hooks, subagents) as a Python/TypeScript library. | 12 |
+| **Batch API** | Asynchronous bulk requests; 50% discount. | 02, 15 |
+| **Cache hit rate** | The `cache_read_input_tokens` ratio; the measure of whether prompt caching is working. | 02, 06 |
+| **CLAUDE.md** | The project instruction/knowledge file Claude Code loads in every session. | 07 |
+| **Compaction** | When the context is close to full, summarizing the history and starting a new context with the summary. | 06 |
+| **Context editing** | Clearing old tool results/thinking blocks on the server side (without summarizing). | 06 |
+| **Context engineering** | The discipline of putting the right information, in the right amount, into the context at every step. | 06 |
+| **Context rot** | The decline in the model's ability to use information correctly as the context grows. | 06 |
+| **Context window** | The total number of tokens the model can see at once (Opus 5.5: 1M). | 00 |
+| **Delegation prompt** | The task description the main agent gives a subagent/worker; critical because the worker can't see the main conversation. | 09, 13 |
+| **Effort** | The setting for thinking depth and token spend: `low`…`max` (`output_config.effort`). | 02 |
+| **Eval** | Running the system on a fixed set of cases with automatic scoring; the unit test of an LLM application. | 14 |
+| **Fan-out / fan-in** | Distributing work to parallel workers / collecting and synthesizing the results. | 13 |
+| **Few-shot** | Steering behavior by giving a few examples in the prompt. | 01 |
+| **Grader** | The component that scores output in an eval: code, LLM-as-judge, or a human. | 14 |
+| **Harness** | The system that turns a model into an agent: loop, tools, permissions, hooks, context, observability, budget. | 12 |
+| **Hook** | Code that runs deterministically on Claude Code lifecycle events (PreToolUse, PostToolUse, Stop...). | 10 |
+| **Human-in-the-loop** | Human approval before critical actions. | 04, 15 |
+| **Just-in-time context** | Instead of loading information up front, the agent fetches it with tools when needed. | 06 |
+| **Lethal trifecta** | Private data + untrusted content + external communication together = data exfiltration risk. | 15 |
+| **LLM-as-judge** | One model evaluating another output against a rubric. | 14 |
+| **Managed Agents** | The API surface where Anthropic hosts the agent loop and a per-session sandbox (beta). | 12 |
+| **MCP (Model Context Protocol)** | An open protocol that connects tools and data sources to agents in a standard way. | 11 |
+| **Orchestrator-workers** | An architecture where a lead agent dynamically splits the work and distributes it to workers. | 05, 13 |
+| **Permission mode** | Approval behavior in Claude Code: default, acceptEdits, plan, auto, bypassPermissions. | 07 |
+| **Plugin** | A unit for packaging and sharing skills, subagents, hooks, MCP servers and commands. | 07 |
+| **Progressive disclosure** | Loading a skill's information layer by layer (name/description → body → extra files). | 08 |
+| **Prompt caching** | Caching a repeated prefix (tools → system → messages); works by prefix matching. | 02 |
+| **Prompt injection** | An attack that steers the model through instructions embedded in untrusted content. | 15 |
+| **Skill** | An expertise package made of `SKILL.md` + supporting files, loaded when needed. | 08 |
+| **stop_reason** | Why the response ended: end_turn, tool_use, max_tokens, pause_turn, refusal. | 02, 04 |
+| **Structured outputs** | A guarantee that the output conforms to a JSON schema. | 02 |
+| **Subagent** | A helper agent that runs in its own context and returns a summary to the main agent. | 09 |
+| **Tool** | A function Claude can ask to call; schema + description + your code. | 03 |
+| **Tool Runner** | A helper in the Anthropic SDK that runs the tool loop automatically (beta). | 04 |
+| **Trace** | A turn-by-turn, tool-by-tool record of an agent run. | 12 |
+| **Workflow** | A system where LLM calls are combined along paths predefined in code. | 05 |

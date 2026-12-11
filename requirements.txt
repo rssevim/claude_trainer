@@ -1,0 +1,16 @@
+# Versions checked as of December 2026. Lower bounds are the first releases that contain
+# the APIs this code uses; upper bounds guard against breaking changes in the next major version.
+
+# Claude API (Messages, tool use, tool runner, structured outputs)
+anthropic>=2.0,<3
+pydantic>=2.0,<3
+
+# Module 11: writing your own MCP server
+# (mcp.server.mcpserver.MCPServer only exists in mcp 2.x; 1.x raises ImportError)
+mcp>=2.0,<3
+
+# Module 12: using Claude Code as a library (Agent SDK)
+claude-agent-sdk>=0.2.82,<0.3
+
+# Capstone project: the target project's tests and the eval runner use pytest
+pytest>=8

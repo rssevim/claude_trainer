@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+my-notes/
+*.log
+eval_results/
+.claude/settings.local.json
+workspace/
+modules/11-mcp/examples/tasks.json
+.pytest_cache/
