@@ -1,0 +1,11 @@
+date,region,product,quantity,revenue_usd
+2026-12-01,London,Coffee Machine,12,5400
+2026-12-01,Manchester,Coffee Machine,5,2250
+2026-12-02,London,Grinder,20,1800
+2026-12-02,Leeds,Coffee Machine,7,3150
+2026-12-03,Manchester,Grinder,9,810
+2026-12-03,London,Filter,140,700
+2026-12-04,Leeds,Filter,60,300
+2026-12-05,London,Coffee Machine,15,6750
+2026-12-06,Manchester,Filter,80,400
+2026-12-07,Leeds,Grinder,11,990

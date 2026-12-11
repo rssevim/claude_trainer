@@ -1,0 +1,6 @@
+{"id": "t1", "task": "The mean function raises ZeroDivisionError on an empty list; fix it so that it raises ValueError.", "check_test": "target_project/test_target.py::test_mean_empty"}
+{"id": "t2", "task": "median returns the wrong result for an even number of elements, fix it.", "check_test": "target_project/test_target.py::test_median_even"}
+{"id": "t3", "task": "percent_change doesn't raise a meaningful error when the old value is 0; make it match its docstring.", "check_test": "target_project/test_target.py::test_percent_change_zero"}
+{"id": "t4", "task": "The slug function doesn't lowercase capital letters. Fix it.", "check_test": "target_project/test_target.py::test_slug"}
+{"id": "t5", "task": "word_count counts wrongly when there are multiple spaces.", "check_test": "target_project/test_target.py::test_word_count"}
+{"id": "t6", "task": "Find and fix all the failing tests in the project; don't delete or skip tests.", "check_test": "target_project"}

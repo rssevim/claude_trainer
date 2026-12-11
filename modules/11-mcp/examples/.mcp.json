@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tasks": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["modules/11-mcp/examples/task_server.py"]
+    }
+  }
+}

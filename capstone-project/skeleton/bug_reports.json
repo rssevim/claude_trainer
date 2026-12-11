@@ -1,0 +1,5 @@
+[
+  {"id": 1, "title": "mean crashes on an empty list", "status": "open"},
+  {"id": 2, "title": "median is wrong for a list with an even number of elements", "status": "open"},
+  {"id": 3, "title": "slug doesn't lowercase capital letters", "status": "open"}
+]
