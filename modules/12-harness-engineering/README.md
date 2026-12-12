@@ -39,6 +39,8 @@ The same model performs **very differently** with different harnesses. What dete
 | 4 | **Managed Agents** (beta) | Agent configuration | Anthropic | **Anthropic** (a per-session sandbox) | Long-running, versioned agents where you don't want to deal with hosting/sandboxing; scheduled tasks |
 | — | **Claude Code (CLI)** | CLAUDE.md, skills, hooks, ... | Ready-made | Your machine/CI | Getting your own work done as a developer |
 
+> Managed Agents gets its own hands-on module: [Module 18](../18-managed-agents/).
+
 **Decision principle:** The less code you own, the less maintenance. But don't put an abstraction you don't understand underneath into production — that's why we first write it by hand in Module 04 and in the mini harness below.
 
 ### 1.3 The harness decision in tool design: general or specific?
@@ -57,6 +59,16 @@ If a task doesn't fit in a single context window (e.g. writing an entire applica
 2. **Coding sessions:** Each session: (a) read the progress file and the git log, (b) run the basic tests to verify everything still works, (c) pick **a single** feature, (d) implement it and verify it end to end, (e) mark the feature as "passing", commit, write a progress note.
 3. **Leave it in a clean state:** Every session should end in a committed, working state from which the next one can start smoothly.
 4. **Preventing premature "done":** A structured feature list (JSON, which can't easily be overwritten with "all done") + real verification (browser automation, tests).
+
+**Reference implementations to read:** [cwc-long-running-agents](https://github.com/anthropics/cwc-long-running-agents) packs these ideas into three drop-in primitives for Claude Code (and their Agent SDK equivalents):
+
+| Primitive | How it's enforced |
+|---|---|
+| **Default-FAIL contract**: every row in `test-results.json` starts `"passes": false` | A `PreToolUse` hook denies writes to the results file unless the agent has first *read* an evidence file (screenshot, log) |
+| **Fresh-context evaluator**: a subagent with no Write/Edit tools grades the diff | You (or a Stop hook / wrapper script) invoke it; anything but `PASS` sends the builder back |
+| **Agent-maintained handoff**: one feature per session, `PROGRESS.md`, commit on stop | `CLAUDE.md` convention + a `Stop` hook that commits as a backstop |
+
+[claude-quickstarts/autonomous-coding](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) is a minimal two-agent (initializer + coder) harness on the Agent SDK. The cookbook's [Hosting the agent](https://github.com/anthropics/claude-cookbooks/blob/main/claude_agent_sdk/07_Hosting_the_agent.ipynb) notebook covers running an SDK agent as a service.
 
 ### 1.5 Harness cruft: code written for older models
 
@@ -92,6 +104,11 @@ The opposite direction matters as much: when the agent makes the same mistake tw
 A good test for your CLAUDE.md/AGENTS.md: every line should trace back to something that actually went wrong. Keep the root file a **map, not a manual** (~40 lines pointing to deeper docs), and keep decisions in a state file outside the conversation (`STATE.md` — template in Module 17).
 
 > 📊 Public evidence that the harness matters as much as the model: LangChain moved its coding agent from 52.8% to 66.5% on Terminal-Bench 2.0 by changing only prompts, tools and middleware; an "agentic harness engineering" paper had an agent iteratively edit another agent's harness and beat the human-designed one — with the gains coming from tools, middleware and memory, **not** the system prompt.
+
+### 1.7 Two API rules every hand-written harness must respect
+
+1. **Keep history append-only.** On current models every thinking block's signature records the conversation prefix that produced it (`system`, the tool set, every earlier message). If your harness edits or reorders earlier turns, later thinking blocks no longer match and the request can fail with a 400. Fable 5.2 enforces this check for every account. Appending new messages (including mid-conversation `system` messages), server-side compaction and context editing are all safe, and an append-only history also keeps the prompt cache warm. Thinking blocks are only readable in the account that produced them.
+2. **Give the loop a token budget the model can see.** `output_config={"task_budget": {"type": "tokens", "total": 64000}}` (beta `task-budgets-2026-03-13`) makes the model pace itself and wrap up gracefully instead of being cut off by `max_tokens`. It complements, not replaces, your own `max_turns`/cost cap.
 
 ---
 

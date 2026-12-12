@@ -56,6 +56,8 @@ How to make a verifier useful:
 3. **Fresh context.** It sees the contract, the diff and the evidence — not the builder's conversation. (`/code-review` runs in a subagent that never saw your conversation for exactly this reason.)
 4. **Structured verdict.** `ACCEPT` / `REJECT` with evidence per criterion — it can't reply "LGTM".
 
+> 🔍 **Two reference implementations of this split:** in [pr-review-crew](https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew) a bug only counts once a verifier agent proves it with a failing test that the harness runs; in [cwc-long-running-agents](https://github.com/anthropics/cwc-long-running-agents) a hook refuses to let the builder mark a feature as passing until it has opened an evidence file, and a separate evaluator with no Write/Edit tools gives the verdict.
+
 ### 1.4 Checks must be out of the change's reach
 
 > If a change can modify the check that judges it, the check is broken.

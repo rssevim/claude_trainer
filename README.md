@@ -1,6 +1,6 @@
 # Claude & Agentic Engineering Academy 🧭
 
-From zero to expert: **prompt → API → tool use → agent loop → context engineering → Claude Code (CLAUDE.md, skills, subagents, hooks, MCP) → harness engineering → multi-agent → evals → security & production → verification → loop & graph engineering.**
+From zero to expert: **prompt → API → tool use → agent loop → context engineering → Claude Code (CLAUDE.md, skills, subagents, hooks, MCP) → harness engineering → multi-agent → evals → security & production → verification → loop & graph engineering → Managed Agents.**
 
 This repo is not a document you "read and move on from" — it's a **study program**. In each module you learn the concept, run a working example, reinforce it with exercises, and test yourself. At the end you build a **capstone project** that brings all the pieces together.
 
@@ -26,6 +26,7 @@ LEVEL 1 — FOUNDATIONS       LEVEL 2 — BUILDING AGENTS      LEVEL 3 — CLAUD
                                                               ┌──────────────────────────────────────────────────┐
                                                               │16 Verification engineering ("done" = proven)     │
                                                               │17 Loop & graph engineering, autonomy levels      │
+                                                              │18 Managed Agents (hosted loop + sandbox)         │
                                                               └──────────────────────────────────────────────────┘
 ```
 
@@ -52,6 +53,7 @@ Detailed plan, weekly schedule and progress checklist: **[ROADMAP.md](ROADMAP.md
 | ★ | [Capstone project](capstone-project/) | A "Repo Assistant" that combines everything | 15-20 h |
 | 16 | [Verification engineering](modules/16-verification/) | E2E/property/differential tests, builder ≠ verifier, `verify` skill, `REVIEW.md`, `/code-review` | 5 h |
 | 17 | [Loop & graph engineering](modules/17-loop-and-graph-engineering/) | `/goal`, `/loop`, stop conditions, graphs (nodes/edges/state), dynamic workflows, autonomy levels | 8 h |
+| 18 | [Managed Agents](modules/18-managed-agents/) | Agent/environment/session/events, outcomes, permission policies, vaults, budgets, versioning, scheduled deployments | 6 h |
 
 Supporting docs: [Windows setup](resources/windows-setup.md) · [Glossary](resources/glossary.md) · [Cheat sheet](resources/cheat-sheet.md) · [References](resources/references.md) · [Decision trees](resources/decision-trees.md)
 
@@ -134,7 +136,8 @@ Every module follows the same skeleton, so you always know what to expect:
 │   ├── ...                  ← each module: README.md + examples/ (+ .claude/ where needed)
 │   ├── 15-security-and-production/
 │   ├── 16-verification/
-│   └── 17-loop-and-graph-engineering/
+│   ├── 17-loop-and-graph-engineering/
+│   └── 18-managed-agents/
 ├── capstone-project/        ← spec, milestones, grading rubric, skeleton
 └── resources/               ← glossary, cheat sheet, decision trees, reference list
 ```

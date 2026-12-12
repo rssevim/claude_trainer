@@ -37,7 +37,12 @@
 | **Lethal trifecta** | Private data + untrusted content + external communication together = data exfiltration risk. | 15 |
 | **LLM-as-judge** | One model evaluating another output against a rubric. | 14 |
 | **Loop engineering** | Replacing yourself as the person who prompts the agent: trigger, goal, verification, memory, brakes. | 17 |
-| **Managed Agents** | The API surface where Anthropic hosts the agent loop and a per-session sandbox (beta). | 12 |
+| **Managed Agents** | The API surface where Anthropic hosts the agent loop and a per-session sandbox (beta). | 12, 18 |
+| **Outcome** | A Managed Agents kickoff (`user.define_outcome`) with a rubric; the harness grades each iteration and the agent revises until it passes. | 18 |
+| **Vault** | Managed Agents credential store; secrets are substituted at egress so the sandbox only holds a placeholder. | 18 |
+| **Refusal fallback** | Server-side `fallbacks` parameter: when a model declines on policy grounds, the API re-runs the request on a fallback model in the same call. | 02 |
+| **Task budget** | `output_config.task_budget`: a token ceiling the model can see, so it paces an agentic loop and finishes gracefully. | 12 |
+| **Default-FAIL contract** | Every feature starts as failing; a hook only lets the agent mark it passing after it has read evidence. | 12, 16 |
 | **MCP (Model Context Protocol)** | An open protocol that connects tools and data sources to agents in a standard way. | 11 |
 | **Orchestrator-workers** | An architecture where a lead agent dynamically splits the work and distributes it to workers. | 05, 13 |
 | **Permission mode** | Approval behavior in Claude Code: default, acceptEdits, plan, auto, bypassPermissions. | 07 |

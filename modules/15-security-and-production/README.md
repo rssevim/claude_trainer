@@ -60,6 +60,13 @@ No layer is enough on its own. **Network isolation** is especially critical: if 
 
 **In Claude Code:** permission rules (secret files under `deny`), sandbox mode (file system + network restriction), `bypassPermissions` only in an isolated container, approval for project `.mcp.json` servers, auditing with hooks.
 
+**Anthropic tools for these layers:**
+- **Layer 5:** [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) (`srt`) is the OS-level sandbox Anthropic built for Claude Code's sandboxing (`sandbox-exec` on macOS, `bubblewrap` on Linux, plus a filtering network proxy). You can wrap any agent, MCP server or command in it without a container.
+- **Layer 6, detection:** [honeytokens](https://github.com/anthropics/honeytokens) plants fake secrets where an agent should never look and blocks any inference request that contains one, using the Claude API's *inference hooks*. A cheap tripwire for "something read a file it shouldn't have".
+- **Computer/browser use:** run it only in a disposable VM; screenshots can carry sensitive data straight into the API. See [computer-use-best-practices](https://github.com/anthropics/claude-quickstarts/tree/main/computer-use-best-practices) (current tool shape: `computer_toolset_20260801`).
+- **Org-wide policy:** [claude-code/examples/settings](https://github.com/anthropics/claude-code/tree/main/examples/settings) has strict, lax and bash-sandbox managed-settings templates; `examples/mdm` shows how to deploy them.
+- **Using Claude for defense:** [defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness) is a recon → find → verify → report → patch pipeline with skills (`/threat-model`, `/vuln-scan`, `/triage`, `/patch`) you can read as a full worked example.
+
 ---
 
 ## 🚀 3. Production engineering
@@ -87,6 +94,8 @@ No layer is enough on its own. **Network isolation** is especially critical: if 
 
 ### 3.4 Observability
 For every agent run, record: input, model/version, every turn (stop_reason, tokens, cache), every tool call (name, input summary, duration, error), end state, cost. Dashboard metrics: task success rate, average turns, tool error rate, p50/p95 duration, cost per task, cache hit rate. The Claude API and Claude Code offer OpenTelemetry support.
+
+Go deeper: [OpenTelemetry tracing cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/observability/opentelemetry_tracing.ipynb) (API requests and Managed Agents sessions) · [cost optimization](https://github.com/anthropics/claude-cookbooks/tree/main/cost_optimization) and [latency optimization](https://github.com/anthropics/claude-cookbooks/tree/main/latency_optimization) notebooks (measured, step by step) · [usage & cost Admin API](https://github.com/anthropics/claude-cookbooks/blob/main/observability/usage_cost_api.ipynb) · [claude-code-monitoring-guide](https://github.com/anthropics/claude-code-monitoring-guide) (a Prometheus + Grafana stack for Claude Code telemetry and ROI). For data residency, the `inference_geo` request parameter pins where inference runs.
 
 ---
 

@@ -57,6 +57,41 @@ The cache is a **prefix match**. Order: `tools` → `system` → `messages`. If 
 - Verification: `usage.cache_read_input_tokens` must be greater than 0 on the second request.
 - Each model has a **minimum cacheable length** (a few hundred to a few thousand tokens); short prefixes are silently not cached.
 
+### 1.4 Refusals and server-side fallbacks
+
+The newest models (Fable 5.2, Opus 5.5, Sonnet 5.5) run safety classifiers. A declined request returns HTTP 200 with `stop_reason: "refusal"` and a `stop_details` object (`category`, `explanation`). Always check `stop_reason` before reading `content`.
+
+Catching the refusal is only half the job. The current recommendation is to **opt into server-side fallbacks by default**: on a policy decline the API re-runs the same request on a fallback model inside the same call.
+
+```python
+response = client.beta.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    betas=["server-side-fallback-2026-07-01"],
+    fallbacks="default",          # route by refusal category, no model list to maintain
+    messages=[{"role": "user", "content": "..."}],
+)
+for block in response.content:
+    if block.type == "fallback":  # one block per model that declined this turn
+        print(f"{block.from_.model} declined; {block.to.model} continued")
+if response.stop_reason == "refusal":
+    ...  # the whole chain declined: tell the user, don't retry blindly
+```
+
+- The array form (`fallbacks=[{"model": "..."}]`) lets you name the fallback model yourself.
+- Not available on the Batches API; on Bedrock, Vertex and Foundry use the SDK's client-side `BetaRefusalFallbackMiddleware` instead.
+- Billing: the rescue is billed at the fallback model's rates. Details: the [fallback billing cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/fable_5_fallback_billing/guide.ipynb).
+
+### 1.5 Images, PDFs and citations (multimodal input)
+
+The same `messages` endpoint accepts images (`{"type": "image", ...}`) and documents (`{"type": "document", ...}`, PDF or text) as content blocks. Three things worth knowing:
+
+- **Put the image/document before the question** in the user turn, and say what to look for.
+- **Citations:** set `citations: {"enabled": true}` on a document block and the answer comes back with exact source spans, which makes "where did you get that?" checkable.
+- **Fine detail:** for dense screenshots or charts, give Claude a "zoom/crop" tool instead of a bigger image (see the crop tool cookbook).
+
+Go deeper: [multimodal cookbooks](https://github.com/anthropics/claude-cookbooks/tree/main/multimodal) · [citations](https://github.com/anthropics/claude-cookbooks/blob/main/misc/using_citations.ipynb) · [PDF input](https://github.com/anthropics/claude-cookbooks/blob/main/misc/pdf_upload_summarization.ipynb) · [crop tool](https://github.com/anthropics/claude-cookbooks/blob/main/multimodal/crop_tool.ipynb).
+
 ---
 
 ## ⚠️ 2. Outdated-knowledge traps (2025-2026 changes)
@@ -71,6 +106,12 @@ Old blog posts and Stack Overflow answers recommend these patterns. They **don't
 | `tool_choice={"type":"any"}` / forced tool | 400 on Opus 5.5 / Sonnet 5.5 | `auto` + an explicit instruction + `strict: true` |
 | The `output_format=` parameter (on `create`) | Deprecated | `output_config={"format": ...}` or `messages.parse(output_format=Model)` |
 | Adding a date to the model ID (`...-20260401`) | Invalid | Use the ID from the table as-is |
+| `thinking={"type":"disabled"}` on Opus 5.5 / Sonnet 5.5 | 400 | `effort="low"` |
+| `client.beta.files.*` / `client.beta.skills.*` with a beta header | Files and Skills APIs are out of beta | `client.files.*` / `client.skills.*`, no beta header |
+| `web_search_20250305`, `web_fetch_20250910` on new models | Old tool versions | `web_search_20260318`, `web_fetch_20260318` |
+| Catching one broad `APIStatusError` and retrying everything | Retries non-retryable errors | Catch a chain: retry 429/5xx/connection, fail fast on 400/401/403 |
+| Expecting server-tool errors (web search/fetch) to raise | They don't: HTTP 200 + an error object in the result block | Check the tool result block's `error_code` |
+| Handling `refusal` by just giving up | Works, but leaves value on the table | Server-side `fallbacks` (section 1.4) |
 
 ---
 
@@ -144,6 +185,10 @@ Lesson: **Verify LLM output with deterministic code.** The schema guarantees the
 <details><summary>Explanation</summary>
 Because the timestamp changes within seconds, the prefix is different on every request → the cache is never read. Moving the variable content after the last cache point (to the end of the message) keeps the prefix fixed and the cache gets read.
 </details>
+
+---
+
+**🟡 E-extra — Spot the stale tutorial.** Anthropic's older [prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) (2024) and the now-archived [courses](https://github.com/anthropics/courses) repo still teach some patterns that return 400 today. Skim one notebook, find at least 3 such patterns (prefill, `temperature`, `budget_tokens`, ...) and write the current equivalent of each from the traps table.
 
 ---
 

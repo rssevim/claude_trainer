@@ -23,7 +23,7 @@ Can you get feedback from the environment (tests, tool results) and are mistakes
 ```
 Are YOU having coding/file-system work done? ──yes──▶ CLAUDE CODE (CLI/IDE/web)
    │ no (it'll be embedded in your product/automation)
-Do you want Anthropic to host the loop AND the sandbox? ──yes──▶ MANAGED AGENTS
+Do you want Anthropic to host the loop AND the sandbox? ──yes──▶ MANAGED AGENTS (Module 18)
    │ no (on your own infrastructure)
 Do you need built-in tools like file/bash/web and Claude Code features? ──yes──▶ AGENT SDK
    │ no (only your own domain tools)

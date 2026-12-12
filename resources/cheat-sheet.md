@@ -28,7 +28,14 @@ r.usage         # input_tokens, output_tokens, cache_read_input_tokens, cache_cr
 | Web search (server-side) | `tools=[{"type": "web_search_20260318", "name": "web_search"}]` |
 | Error order | `RateLimitError` → `APIStatusError` → `APIConnectionError` (the SDK already retries twice) |
 
-**Old patterns that return 400 on new models:** `budget_tokens`, `temperature/top_p/top_k`, assistant prefill, `tool_choice` any/tool (Opus 5.5, Sonnet 5.5), dated model IDs.
+**Old patterns that return 400 on new models:** `budget_tokens`, `temperature/top_p/top_k`, assistant prefill, `tool_choice` any/tool (Opus 5.5, Sonnet 5.5), `thinking: disabled` (Opus 5.5, Sonnet 5.5), dated model IDs.
+
+| Newer (Dec 2026) | Code |
+|---|---|
+| Refusal fallback | `client.beta.messages.create(..., betas=["server-side-fallback-2026-07-01"], fallbacks="default")` |
+| Mid-conversation operator note | append `{"role": "system", "content": "..."}` to `messages` (keeps the cache) |
+| Task budget | `output_config={"task_budget": {"type": "tokens", "total": 64000}}` + beta `task-budgets-2026-03-13` |
+| Managed Agents | `client.beta.environments.create` → `client.beta.agents.create` (once) → `client.beta.sessions.create` (per run) → `sessions.events.stream/send` |
 
 ## Agent loop skeleton
 
@@ -73,6 +80,9 @@ while turn < MAX:
 | `/code-review [low…max] [target] [--fix]` | fresh-context review of your branch / a PR |
 | `/rewind` · `/memory` · `/advisor opus` | checkpoint rollback · memory files · stronger advisor model |
 | `claude --model sonnet --advisor opus` | cheap builder + strong advisor at decision points |
+| `/plugin install <name>@claude-plugins-official` · `claude --plugin-dir ./p` | install a plugin · load one from source |
+| `/install-github-app` | set up `anthropics/claude-code-action@v1` for the repo |
+| `/btw <question>` · `/diff` · `claude agents` | side question · uncommitted changes pane · background sessions |
 
 ## Hook exit codes
 

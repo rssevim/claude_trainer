@@ -51,6 +51,14 @@ cases.jsonl ──▶ [system: prompt v2 / model X / harness Y] ──▶ output
 
 ---
 
+### 1.5 Worked examples from Anthropic's repos
+
+- **Evaluating tools:** the [tool evaluation cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_evaluation/tool_evaluation.ipynb) runs an agent over tasks and scores whether it picked and used the tools correctly (pairs with Module 03).
+- **Evaluating skills:** `skill-creator` in [anthropics/skills](https://github.com/anthropics/skills) runs a skill against test prompts, shows results in an eval viewer and iterates the skill from the feedback. [k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) publishes the rubrics it uses to grade its skills.
+- **Evaluating an architecture change:** [single-agent-loop-kit](https://github.com/anthropics/single-agent-loop-kit) scores every refactor step on the same eval before and after, and starts with a free "smoke" run on a fake model to prove the harness works before spending tokens.
+- **Choosing a model with data:** the `rightmodel` workshop in [cwc-workshops](https://github.com/anthropics/cwc-workshops) sweeps one eval across models and effort levels to find quality-per-dollar.
+- **Agents that grade themselves (Managed Agents):** *Outcomes* let a session iterate against your rubric until it passes ([cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_verify_with_outcome_grader.ipynb), Module 18).
+
 ## 📍 2. When to eval?
 
 **Always, but at the right scale.** In a prototype, 10 cases + reading by eye; on the way to a product, 50+ cases + automatic graders + CI; in production, continuous monitoring + adding failure cases.
