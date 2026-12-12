@@ -61,6 +61,16 @@ Context engineering and caching affect each other: editing the history (deleting
 
 ---
 
+### 1.5 API tools that make this measurable (December 2026)
+
+- **Mid-conversation system messages:** append `{"role": "system", "content": "..."}` to `messages` to inject an operator instruction (a mode switch, new state) **without editing the top-level `system`**, so the cached prefix survives. It must follow a user message and can't be `messages[0]`; unsupported models return 400.
+- **Cache diagnostics:** send `diagnostics={"previous_message_id": <previous response id>}` on each turn and read `response.diagnostics` to see *why* a cache read missed. It turns "the cache is cold, no idea why" into a concrete answer.
+- **Compaction pitfall:** with server-side compaction (`compact-2026-01-12` beta), append the whole `response.content` to history, not just the text. The `compaction` block is what replaces the old history on the next request; dropping it silently loses the compaction state.
+- **Memory tool:** `{"type": "memory_20250818", "name": "memory"}` gives the model a file-like memory directory that *you* store. It's the API-level version of the `NOTES.md` pattern above.
+- **Message threads (beta):** with a `thread` field the API keeps the conversation for a short time, so later requests send only the new messages. Smaller requests and faster first token in long loops, at the same price. Keep your own copy: threads are best-effort.
+
+Go deeper: [context engineering tools cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/context_engineering/context_engineering_tools.ipynb) (memory, compaction, tool clearing side by side) · [session memory compaction](https://github.com/anthropics/claude-cookbooks/blob/main/misc/session_memory_compaction.ipynb).
+
 ## 📍 2. When does it matter?
 
 - When the agent runs for 10+ turns.

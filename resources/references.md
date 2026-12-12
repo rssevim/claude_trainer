@@ -14,6 +14,30 @@
 - Python SDK: https://github.com/anthropics/anthropic-sdk-python
 - Agent SDK (Python): https://github.com/anthropics/claude-agent-sdk-python · Demo agents: https://github.com/anthropics/claude-agent-sdk-demos
 
+## Anthropic GitHub repositories (map to modules)
+
+All under [github.com/anthropics](https://github.com/anthropics). Most example repos say "reference implementation, not maintained": read them for patterns, don't depend on them.
+
+| Repo | What's in it | Modules |
+|---|---|---|
+| [claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | Notebooks for every API feature: tool use, context engineering, multimodal, evals, observability, cost/latency, Agent SDK, Managed Agents | 02-06, 12-15, 18 |
+| [skills](https://github.com/anthropics/skills) | Example Agent Skills, `skill-creator` (with an eval loop), and the `claude-api` skill (the most current API reference in skill form) | 02, 08, 14 |
+| [claude-quickstarts](https://github.com/anthropics/claude-quickstarts) | Deployable starters: computer/browser use, autonomous coding, pr-review-crew, managed agents, customer support | 03, 12, 13, 15, 16, 18 |
+| [claude-code](https://github.com/anthropics/claude-code) | CHANGELOG, settings/MDM examples, hook examples, built-in mods | 07, 10, 15 |
+| [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Anthropic's own plugins (hookify, ralph-loop, pr-review-toolkit, feature-dev, plugin-dev...) | 07, 10, 17 |
+| [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Role-based plugins (sales, legal, finance, data...) for Cowork and Claude Code | 07, 08 |
+| [claude-code-action](https://github.com/anthropics/claude-code-action) · [claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | Claude Code in GitHub Actions; security-focused PR review | 07, 15 |
+| [claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) · [-typescript](https://github.com/anthropics/claude-agent-sdk-typescript) · [-demos](https://github.com/anthropics/claude-agent-sdk-demos) · [agent-sdk-workshop](https://github.com/anthropics/agent-sdk-workshop) | The Agent SDK, its examples and a no-code workshop | 12 |
+| [cwc-long-running-agents](https://github.com/anthropics/cwc-long-running-agents) | Default-FAIL contract, fresh-context evaluator and handoff hooks for long runs | 12, 16, 17 |
+| [single-agent-loop-kit](https://github.com/anthropics/single-agent-loop-kit) | Measure → combine → fold subagents into one loop with skills, eval-gated | 13, 14 |
+| [launch-your-agent](https://github.com/anthropics/launch-your-agent) · [cwc-workshops](https://github.com/anthropics/cwc-workshops) | Guided Managed Agents builds; workshops on model choice, memory, eval-driven development | 14, 18 |
+| [oncall-kit](https://github.com/anthropics/oncall-kit) · [code-migration-kit-with-claude-code](https://github.com/anthropics/code-migration-kit-with-claude-code) | Full worked examples: an on-call agent with human gates; large-scale language migration with a "judge" first | 16, 17 |
+| [defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness) · [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) · [honeytokens](https://github.com/anthropics/honeytokens) | Vulnerability-finding pipeline; OS-level sandbox; tripwire secrets via inference hooks | 15 |
+| [claude-code-monitoring-guide](https://github.com/anthropics/claude-code-monitoring-guide) · [devcontainer-features](https://github.com/anthropics/devcontainer-features) | Telemetry/ROI stack for Claude Code; Claude Code in a dev container | 07, 15 |
+| [claude-constitution](https://github.com/anthropics/claude-constitution) | The document describing Claude's values and behavior | 00, 01 |
+
+⚠️ **Dated material:** [courses](https://github.com/anthropics/courses) is **archived** and [prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) dates from 2024. Their concepts are still useful, but they use patterns that now return 400 (prefill, `temperature`, `budget_tokens`). Read them next to Module 02's traps table.
+
 ## Anthropic engineering posts (anthropic.com/engineering and claude.com/blog)
 The core posts each module builds on — you can find them by searching for their titles:
 - **Building effective agents** — workflow vs agent, the 5 patterns, the simplicity principle (Modules 00, 04, 05)

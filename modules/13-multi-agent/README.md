@@ -38,6 +38,18 @@ Lessons from Anthropic's research system:
 - **Coordination complexity:** Duplicated work, conflicting results from workers that don't know about each other.
 - **Bad for tightly coupled work:** In work like coding, where all the pieces are constantly interdependent, parallel agents collide. (That's why coding mostly prefers a single main agent + subagents that do *reading/research*.)
 
+**Measured, not guessed: the PR review crew.** Anthropic's [pr-review-crew](https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew) chains a bug hunter → a verifier that proves each bug with a failing test → a skeptic that scores whether it's worth fixing → a patcher → a reviewer. On 98 PRs with 73 known bugs:
+
+| Setup | Known bugs fixed (of 73) | Other real faults fixed | $ per PR |
+|---|---|---|---|
+| Crew (default) | 52.7 | 117.3 | 1.03 |
+| Single Fable session | 55.0 | 110.0 | 1.39 |
+| Single Opus session | 50.0 | 88.0 | 0.70 |
+
+The lesson: on the headline metric the crew barely beats one Opus session and costs ~50% more. It pulls ahead on *other real faults*, because the verifier and skeptic stages filter noise. Decide with numbers like these, not with the diagram.
+
+**The opposite move: fold subagents back in.** [single-agent-loop-kit](https://github.com/anthropics/single-agent-loop-kit) helps move a router + specialist-subagents system toward **one loop that loads skills and tools on demand**: (1) measure the current system on an eval, (2) combine subagents that always run together, (3) fold each remaining subagent into a skill + tools in the main agent, one at a time, keeping it only if the eval score holds. Subagents that genuinely need their own context stay, called as tools.
+
 ### 1.3 The delegation prompt: the most critical part of multi-agent
 
 The worker doesn't see the lead's conversation. Bad delegation → duplicated, incomplete or wrong work. A good delegation prompt contains:

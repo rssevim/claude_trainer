@@ -76,6 +76,12 @@ Skills aren't specific to Claude Code: the same **Agent Skills** format is also 
 
 ---
 
+### 1.4 An open standard, and skills outside Claude Code
+
+- **Agent Skills is an open format** (spec: [agentskills.io/specification](https://agentskills.io/specification)). The same `SKILL.md` folder works in Claude Code, the Claude apps, the Agent SDK and Managed Agents.
+- **In the API:** attach skills with `container={"skills": [...]}` plus the `code_execution_20260521` tool; manage uploaded skills with `client.skills.*` (out of beta, no header). This is how Claude produces `.xlsx`/`.pptx`/`.docx` files through the API.
+- **Read good skills before writing yours:** [anthropics/skills](https://github.com/anthropics/skills) has `mcp-builder`, `webapp-testing`, `doc-coauthoring`, the document skills (`docx`, `pdf`, `pptx`, `xlsx`) and `skill-creator`. [k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) is a rare example that ships **skills together with their eval rubrics** (see Module 14).
+
 ## 📍 2. When a skill, when something else?
 
 | Situation | The right tool |

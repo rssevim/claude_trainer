@@ -383,4 +383,4 @@ python modules/17-loop-and-graph-engineering/examples/graph_diamond.py modules/1
 - A graph = nodes, edges, state. Cut fake edges, use code nodes, return the unit, gate on blast radius, tier models.
 - Pick the autonomy level the verification supports; write the contract; put the human on the one irreversible step.
 
-➡️ Back to: [Roadmap](../../ROADMAP.md) · Apply it: [Capstone project — stretch goals](../../capstone-project/)
+➡️ Next: [Module 18 — Managed Agents](../18-managed-agents/) · Apply it: [Capstone project — stretch goals](../../capstone-project/)

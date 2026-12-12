@@ -113,6 +113,51 @@ Ideal for CI/CD, pre-commit and batch jobs. Careful: in headless mode there's no
 
 ---
 
+### 1.6 Plugins and marketplaces: sharing your setup
+
+A **plugin** bundles commands, subagents, skills, hooks and MCP servers into one installable unit:
+
+```
+my-plugin/
+├── .claude-plugin/plugin.json   # name, version, description (required)
+├── commands/                    # slash commands
+├── agents/                      # subagents
+├── skills/                      # Agent Skills
+├── hooks/                       # hooks.json + scripts
+└── .mcp.json                    # MCP servers
+```
+
+- **Install:** `/plugin install <name>@claude-plugins-official`, or browse with `/plugin` → Discover. A team can list plugins in the project's `.claude/settings.json`.
+- **Build and check:** `claude --plugin-dir ./my-plugin` loads it from source; `claude plugin validate` checks the structure.
+- **Publish:** third-party plugins are now submitted at claude.ai/directory/manage. The `marketplace.json` in [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) is being reduced to Anthropic's own plugins, and the old community mirror repo is deprecated.
+- ⚠️ **Trust:** a plugin runs code and MCP servers on your machine. Install only what you've read or trust, and pin what your team uses.
+
+**Plugins worth reading as examples** (all in claude-plugins-official): `example-plugin` (reference layout), `hookify` (turns rules into hooks, Module 10), `ralph-loop` (a Stop-hook loop, Module 17), `pr-review-toolkit`, `feature-dev`, `code-simplifier`, `skill-creator`. For non-coding roles, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) shows plugins for sales, legal, finance and more.
+
+### 1.7 Claude Code in CI: GitHub Actions
+
+[claude-code-action](https://github.com/anthropics/claude-code-action) runs Claude Code on your own GitHub runner. Quickest setup: run `/install-github-app` inside `claude` (needs repo admin). v1 has two main inputs: `prompt` (what to do) and `claude_args` (any CLI flags, e.g. `--max-turns`, `--allowedTools`).
+
+```yaml
+- uses: anthropics/claude-code-action@v1
+  with:
+    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+    track_progress: true
+    prompt: |
+      Review PR #${{ github.event.pull_request.number }} for bugs and missing tests.
+      Comment only on problems you can point to in the diff.
+```
+
+The repo's `examples/` folder has ready workflows: PR review (also filtered by path or author), issue triage, CI-failure auto-fix. For security-only review there is [claude-code-security-review](https://github.com/anthropics/claude-code-security-review). To run Claude Code in a dev container, use the `claude-code` feature from [devcontainer-features](https://github.com/anthropics/devcontainer-features).
+
+### 1.8 Small but useful (from the CHANGELOG)
+
+- `AGENTS.md` is read as project instructions when a project has no `CLAUDE.md` (or beside it, by setting).
+- `/btw` asks a side question without derailing the main task; `/diff` shows the session's uncommitted changes beside the transcript.
+- `claude agents` lists and manages background sessions; Remote Control lets you continue a terminal session from the Claude app.
+
+> 💡 Keep this list fresh: skim [the Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) once a month and update your cheat sheet.
+
 ## 📍 2. An effective workflow: Explore → Plan → Code → Verify → Commit
 
 1. **Explore:** "First read the relevant files, don't write code yet." If needed, have a subagent do the research.
@@ -166,7 +211,9 @@ In the [`example-project/`](example-project/) folder:
 
 **🟡 E4 — Permission rules.** Adapt the example `settings.json` to your own project: put the test commands in `allow`, `git push` in `ask`, and reading `.env` in `deny`. Tell Claude to read `.env` and verify the rule works.
 
-**🔴 E5 — Claude in CI.** Turn the diff review command in `headless_examples.sh` into a GitHub Actions workflow or a pre-push git hook. Parse the output JSON and make the process fail (exit 1) if there are serious findings.
+**🔴 E5 — Claude in CI.** Turn the diff review command in `headless_examples.sh` into a GitHub Actions workflow or a pre-push git hook. Parse the output JSON and make the process fail (exit 1) if there are serious findings. Then do the same with `anthropics/claude-code-action@v1` (section 1.7) and compare: what did the action give you for free, and what did you lose control of?
+
+**🟡 E6 — Read a plugin.** Install `hookify` or `ralph-loop` from claude-plugins-official, open its folder and map every file to a layer in section 1.1. Then package your own `.claude/` skills and agents from Modules 08-09 as a plugin and load it with `claude --plugin-dir`.
 
 ---
 
