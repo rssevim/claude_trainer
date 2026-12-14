@@ -81,6 +81,9 @@ while turn < MAX:
 | `/rewind` · `/memory` · `/advisor opus` | checkpoint rollback · memory files · stronger advisor model |
 | `claude --model sonnet --advisor opus` | cheap builder + strong advisor at decision points |
 | `/plugin install <name>@claude-plugins-official` · `claude --plugin-dir ./p` | install a plugin · load one from source |
+| `claude plugin validate ./p [--strict]` · `/reload-plugins` · `claude plugin details <name>` | check a plugin/marketplace · reload edits · inventory + always-on tokens (Module 19) |
+| `claude plugin marketplace add <owner/repo#ref \| ./dir \| url>` · `claude plugin install <p>@<m> --scope project` | add a marketplace · install for the repo |
+| `claude plugin init <name>` · `claude plugin eval .` | scaffold a plugin that loads every session · run plugin evals |
 | `/install-github-app` | set up `anthropics/claude-code-action@v1` for the repo |
 | `/btw <question>` · `/diff` · `claude agents` | side question · uncommitted changes pane · background sessions |
 
@@ -101,7 +104,7 @@ while turn < MAX:
 | A side task in a clean context | Subagent |
 | Always/never, deterministic | Hook / permission rule |
 | Access to an external system | MCP |
-| A shareable package | Plugin |
+| A shareable package | Plugin (+ marketplace, Module 19) |
 
 ## Loop exits (Module 17)
 

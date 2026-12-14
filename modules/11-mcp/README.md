@@ -156,4 +156,4 @@ A `sql.strip().lower().startswith("select")` check alone isn't enough (e.g. `SEL
 - Look for a ready-made server first; when writing one, ACI principles + least privilege.
 - Every server is a context cost and a security surface.
 
-➡️ Next: [Module 12 — Harness Engineering](../12-harness-engineering/)
+➡️ Next: [Module 19 — Plugins & marketplaces](../19-plugins/) (packages Modules 08-11), then [Module 12 — Harness Engineering](../12-harness-engineering/)

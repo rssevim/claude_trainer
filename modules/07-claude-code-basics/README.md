@@ -119,18 +119,19 @@ A **plugin** bundles commands, subagents, skills, hooks and MCP servers into one
 
 ```
 my-plugin/
-├── .claude-plugin/plugin.json   # name, version, description (required)
-├── commands/                    # slash commands
+├── .claude-plugin/plugin.json   # manifest: name (+ version, description)
+├── skills/                      # Agent Skills (preferred over commands/)
 ├── agents/                      # subagents
-├── skills/                      # Agent Skills
 ├── hooks/                       # hooks.json + scripts
 └── .mcp.json                    # MCP servers
 ```
 
 - **Install:** `/plugin install <name>@claude-plugins-official`, or browse with `/plugin` → Discover. A team can list plugins in the project's `.claude/settings.json`.
 - **Build and check:** `claude --plugin-dir ./my-plugin` loads it from source; `claude plugin validate` checks the structure.
-- **Publish:** third-party plugins are now submitted at claude.ai/directory/manage. The `marketplace.json` in [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) is being reduced to Anthropic's own plugins, and the old community mirror repo is deprecated.
+- **Publish:** third-party plugins are submitted to Anthropic's directory for review. The `marketplace.json` in [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) is being reduced to Anthropic's own plugins, and the old community mirror repo is deprecated.
 - ⚠️ **Trust:** a plugin runs code and MCP servers on your machine. Install only what you've read or trust, and pin what your team uses.
+
+> 📦 **Deep dive:** [Module 19 — Plugins & marketplaces](../19-plugins/) builds a plugin from Modules 08-11, a marketplace, a team rollout and plugin evals.
 
 **Plugins worth reading as examples** (all in claude-plugins-official): `example-plugin` (reference layout), `hookify` (turns rules into hooks, Module 10), `ralph-loop` (a Stop-hook loop, Module 17), `pr-review-toolkit`, `feature-dev`, `code-simplifier`, `skill-creator`. For non-coding roles, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) shows plugins for sales, legal, finance and more.
 
@@ -213,7 +214,7 @@ In the [`example-project/`](example-project/) folder:
 
 **🔴 E5 — Claude in CI.** Turn the diff review command in `headless_examples.sh` into a GitHub Actions workflow or a pre-push git hook. Parse the output JSON and make the process fail (exit 1) if there are serious findings. Then do the same with `anthropics/claude-code-action@v1` (section 1.7) and compare: what did the action give you for free, and what did you lose control of?
 
-**🟡 E6 — Read a plugin.** Install `hookify` or `ralph-loop` from claude-plugins-official, open its folder and map every file to a layer in section 1.1. Then package your own `.claude/` skills and agents from Modules 08-09 as a plugin and load it with `claude --plugin-dir`.
+**🟡 E6 — Read a plugin.** Install `hookify` or `ralph-loop` from claude-plugins-official, open its folder and map every file to a layer in section 1.1. (Building your own plugin is Module 19.)
 
 ---
 

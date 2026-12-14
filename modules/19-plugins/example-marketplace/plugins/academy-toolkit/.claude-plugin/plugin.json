@@ -1,0 +1,9 @@
+{
+  "name": "academy-toolkit",
+  "displayName": "Academy Toolkit",
+  "version": "1.0.0",
+  "description": "The skill, subagent, hook and MCP server from Modules 08-11, packaged as one plugin",
+  "author": { "name": "Claude & Agentic Engineering Academy" },
+  "license": "MIT",
+  "keywords": ["learning", "git", "review", "safety"]
+}

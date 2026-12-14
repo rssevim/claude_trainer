@@ -44,12 +44,14 @@ This page shows what to study, in which order, and how to answer the question "h
 - [ ] 09 — Subagents
 - [ ] 10 — Hooks
 - [ ] 11 — MCP
+- [ ] 19 — Plugins & marketplaces (added later, hence the number; study it after 11)
 
 **Level exam:**
 - [ ] I can write a good CLAUDE.md for a project (what goes in, what stays out).
 - [ ] I can state the difference between a skill, subagent, hook, MCP server and slash command in one sentence each and pick the right one.
 - [ ] I can write a hook that deterministically blocks a dangerous command.
 - [ ] I can write my own MCP server and connect it to Claude Code.
+- [ ] I can package my skills, agents, hooks and MCP server as a plugin, list it in a marketplace and roll it out to a team at project scope.
 
 ### 🔴 Level 4 — Expert (Modules 12-15 + capstone) · ~3 weeks
 
@@ -94,7 +96,7 @@ This page shows what to study, in which order, and how to answer the question "h
 | 2 | 03, 04 | Your own hand-written agent loop |
 | 3 | 05, 06 | A note comparing a workflow and an agent solving the same problem |
 | 4 | 07, 08 | A CLAUDE.md for your own project + 1 skill |
-| 5 | 09, 10, 11 | 1 subagent + 1 hook + 1 MCP server |
+| 5 | 09, 10, 11, 19 | 1 subagent + 1 hook + 1 MCP server, packaged as a plugin in your own marketplace |
 | 6 | 12, 13 | Your mini harness with a permission system and a budget added |
 | 7 | 14, 15 | A 20-case eval set + a security checklist |
 | 8 | Capstone | Repo Assistant + eval report + presentation notes |
@@ -137,7 +139,7 @@ Choosing an extension inside Claude Code:
 | A focused side task that shouldn't pollute the main context | **Subagent** |
 | A deterministic "always / never" rule | **Hook** |
 | Access to an external system (DB, API, SaaS) | **MCP server** |
-| Packaging all of these and sharing them with the team | **Plugin** |
+| Packaging all of these and sharing them with the team | **Plugin** + marketplace (Module 19) |
 | Rules that apply only to some folders/file types | **`.claude/rules/*.md`** with `paths:` (Module 07) |
 | A way to prove a change works before "done" | **`verify` skill + `check.sh` + Stop hook** (Module 16) |
 | Keep working until a measurable condition holds | **`/goal`** (Module 17) |

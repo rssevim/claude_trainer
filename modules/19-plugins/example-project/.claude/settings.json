@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "academy-plugins": {
+      "source": { "source": "github", "repo": "YOUR-ORG/academy-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "academy-toolkit@academy-plugins": true
+  }
+}

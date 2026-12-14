@@ -1,0 +1,12 @@
+{
+  "name": "academy-plugins",
+  "description": "Practice marketplace for Module 19",
+  "owner": { "name": "Claude & Agentic Engineering Academy" },
+  "plugins": [
+    {
+      "name": "academy-toolkit",
+      "source": "./plugins/academy-toolkit",
+      "description": "commit-message skill, code-reviewer agent, dangerous-command hook, tasks MCP server"
+    }
+  ]
+}
