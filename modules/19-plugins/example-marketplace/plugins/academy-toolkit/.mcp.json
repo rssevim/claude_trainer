@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tasks": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/task_server.py"],
+      "env": { "TASKS_FILE": "${CLAUDE_PLUGIN_DATA}/tasks.json" }
+    }
+  }
+}

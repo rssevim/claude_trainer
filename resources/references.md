@@ -9,6 +9,7 @@
   - Skills: https://code.claude.com/docs/en/skills
   - Subagents: https://code.claude.com/docs/en/sub-agents
   - MCP: https://code.claude.com/docs/en/mcp
+  - Plugins: https://code.claude.com/docs/en/plugins/overview · Manifest: https://code.claude.com/docs/en/plugins-reference · Marketplaces: https://code.claude.com/docs/en/plugin-marketplaces · Evals: https://code.claude.com/docs/en/plugin-evals
   - Agent SDK: https://code.claude.com/docs/en/agent-sdk/overview
 - Model Context Protocol: https://modelcontextprotocol.io
 - Python SDK: https://github.com/anthropics/anthropic-sdk-python
@@ -24,8 +25,8 @@ All under [github.com/anthropics](https://github.com/anthropics). Most example r
 | [skills](https://github.com/anthropics/skills) | Example Agent Skills, `skill-creator` (with an eval loop), and the `claude-api` skill (the most current API reference in skill form) | 02, 08, 14 |
 | [claude-quickstarts](https://github.com/anthropics/claude-quickstarts) | Deployable starters: computer/browser use, autonomous coding, pr-review-crew, managed agents, customer support | 03, 12, 13, 15, 16, 18 |
 | [claude-code](https://github.com/anthropics/claude-code) | CHANGELOG, settings/MDM examples, hook examples, built-in mods | 07, 10, 15 |
-| [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Anthropic's own plugins (hookify, ralph-loop, pr-review-toolkit, feature-dev, plugin-dev...) | 07, 10, 17 |
-| [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Role-based plugins (sales, legal, finance, data...) for Cowork and Claude Code | 07, 08 |
+| [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Anthropic's own plugins (hookify, ralph-loop, pr-review-toolkit, feature-dev, plugin-dev...) | 07, 10, 17, 19 |
+| [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Role-based plugins (sales, legal, finance, data...) for Cowork and Claude Code | 07, 08, 19 |
 | [claude-code-action](https://github.com/anthropics/claude-code-action) · [claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | Claude Code in GitHub Actions; security-focused PR review | 07, 15 |
 | [claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) · [-typescript](https://github.com/anthropics/claude-agent-sdk-typescript) · [-demos](https://github.com/anthropics/claude-agent-sdk-demos) · [agent-sdk-workshop](https://github.com/anthropics/agent-sdk-workshop) | The Agent SDK, its examples and a no-code workshop | 12 |
 | [cwc-long-running-agents](https://github.com/anthropics/cwc-long-running-agents) | Default-FAIL contract, fresh-context evaluator and handoff hooks for long runs | 12, 16, 17 |

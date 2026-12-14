@@ -46,7 +46,9 @@
 | **MCP (Model Context Protocol)** | An open protocol that connects tools and data sources to agents in a standard way. | 11 |
 | **Orchestrator-workers** | An architecture where a lead agent dynamically splits the work and distributes it to workers. | 05, 13 |
 | **Permission mode** | Approval behavior in Claude Code: default, acceptEdits, plan, auto, bypassPermissions. | 07 |
-| **Plugin** | A unit for packaging and sharing skills, subagents, hooks, MCP servers and commands. | 07 |
+| **Plugin** | A unit for packaging and sharing skills, subagents, hooks, MCP/LSP servers and commands; components are namespaced `plugin:name`. | 07, 19 |
+| **Plugin marketplace** | A catalog (`.claude-plugin/marketplace.json`) listing plugins and their sources; install id `plugin@marketplace`. | 19 |
+| **`${CLAUDE_PLUGIN_ROOT}` / `${CLAUDE_PLUGIN_DATA}`** | The installed plugin's folder (replaced on update) / a persistent data folder that survives updates. | 19 |
 | **Progressive disclosure** | Loading a skill's information layer by layer (name/description → body → extra files). | 08 |
 | **Prompt caching** | Caching a repeated prefix (tools → system → messages); works by prefix matching. | 02 |
 | **Prompt injection** | An attack that steers the model through instructions embedded in untrusted content. | 15 |
